@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><title>POCHE — Chaque euro compte</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#102a43;--blue:#1d4e89;--green:#16794b;--bg:#f4f7fa;--ink:#172b3a;--muted:#607487;--line:#e1e8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#102a43,#1d4e89);color:white;padding:25px max(20px,calc((100% - 1050px)/2)) 30px}
+.brand{font-size:30px;font-weight:850;letter-spacing:1px}.tag{color:#d7e8f7}
+main{max-width:1050px;margin:auto;padding:20px}.hero,.panel,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}
+.hero{margin-top:-10px;box-shadow:0 8px 28px #102a4310}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;color:var(--navy);margin:8px 0}
+h2{font-size:21px;color:var(--navy);margin:27px 0 12px}h3{font-size:17px;color:var(--navy);margin:5px 0}
+p{margin:8px 0}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#c8f7dc;color:#125d3b;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.card{padding:16px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+input,select{border:1px solid #ccd7e1;border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit}
+.controls input{flex:1;min-width:170px}button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e9f0f7;color:var(--navy)}.notice{background:#fff8e7;border:1px solid #f1dfae;border-radius:13px;padding:13px;font-size:14px}
+.badge{font-size:11px;background:#e6f4eb;color:#17613b;padding:4px 8px;border-radius:8px;font-weight:750}.badge.caution{background:#fff0d6;color:#805600}
+a{color:var(--blue)}.card a{display:inline-block;margin-top:8px;font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stat{font-size:25px;font-weight:800;color:var(--green)}hr{border:0;border-top:1px solid var(--line);margin:15px 0}.hidden{display:none}
+footer{max-width:1050px;margin:20px auto;padding:20px;color:var(--muted);font-size:13px}
+@media(min-width:700px){main{padding:25px}.hero{padding:26px}}
+</style></head>
+<body>
+<header><div class="brand">POCHE</div><div class="tag">Chaque euro compte.</div></header>
+<main>
+<section class="hero">
+<span class="pill">100 % gratuit · Sans abonnement · Sans paiement</span>
+<h1>Des pistes concrètes pour améliorer son quotidien financier.</h1>
+<p>Découvrez des possibilités de revenus complémentaires, vérifiez leurs conditions et suivez vos gains. POCHE ne promet aucun revenu : les résultats dépendent de votre profil, du temps disponible et de la demande.</p>
+<div class="row" style="margin-top:15px"><strong>Mon objectif mensuel</strong><select id="goal"><option value="50">50 €</option><option value="100" selected>100 €</option><option value="150">150 €</option><option value="200">200 €</option><option value="custom">Autre montant</option></select><input id="customGoal" type="number" min="1" placeholder="Montant €" class="hidden"></div>
+</section>
+<h2>Opportunités référencées</h2>
+<div class="controls"><input id="search" placeholder="Rechercher une opportunité…"><select id="category"><option value="">Toutes les catégories</option><option>Tests numériques</option><option>Sondages et panels</option><option>Revente d'occasion</option><option>Services indépendants</option></select></div>
+<div class="notice"><strong>Transparence :</strong> les fiches ci-dessous renvoient vers les sites officiels et résument leurs propres informations. Une inscription gratuite ne garantit ni sélection, ni mission, ni revenu. Les conditions et catalogues peuvent changer ; vérifiez-les avant de vous inscrire. Dernière vérification documentaire : 2 décembre 2026.</div>
+<div id="opportunities" class="grid" style="margin-top:14px"></div>
+<h2>Mon suivi personnel</h2>
+<section class="panel">
+<div class="row"><div><div class="muted">Objectif</div><div class="stat" id="goalDisplay">100 €</div></div><div><div class="muted">Gains saisis</div><div class="stat" id="earned">0 €</div></div><div><div class="muted">Reste</div><div class="stat" id="remaining">100 €</div></div></div>
+<hr><div class="controls"><input id="gainLabel" placeholder="Origine du gain"><input id="gainAmount" type="number" min="0.01" step="0.01" placeholder="Montant €"><button id="addGain">Ajouter</button></div><div id="gainList" class="muted">Aucun gain enregistré.</div>
+<p class="muted">Le suivi est conservé dans le navigateur de cet appareil. Aucune connexion bancaire n'est utilisée.</p>
+</section>
+<h2>Les bons réflexes</h2><div class="grid">
+<div class="card"><h3>Ne payez pas pour obtenir une mission</h3><p class="muted">Méfiez-vous des frais d'inscription, dépôts ou formations imposées pour accéder à un travail.</p></div>
+<div class="card"><h3>Protégez vos documents</h3><p class="muted">Ne transmettez une pièce d'identité ou un RIB qu'au prestataire légitime, dans son espace officiel sécurisé, lorsque cela est nécessaire.</p></div>
+<div class="card"><h3>Calculez le revenu réel</h3><p class="muted">Tenez compte du temps, des frais, des déplacements et des éventuelles obligations fiscales ou sociales.</p></div>
+</div>
+<div class="row" style="margin-top:22px"><button id="share">Partager POCHE</button><span class="muted">Partagez une piste utile à vos proches.</span></div>
+</main>
+<footer><p><strong>POCHE</strong> est un projet indépendant d'information. Les plateformes citées ne sont pas nécessairement partenaires de POCHE. Leur présence ne constitue pas une garantie ou une recommandation rémunérée.</p><p>Un projet soutenu par <a href="https://jpeulservice.fr/" target="_blank" rel="noopener noreferrer">JPEUL Services</a>.</p><p>Prototype de travail : les fiches et leurs conditions doivent faire l'objet d'une veille régulière avant diffusion publique.</p></footer>
+<script>
+const data=[
+{title:"UserTesting",cat:"Tests numériques",desc:"Tester des sites, applications ou expériences numériques. Le montant proposé est affiché avant chaque test ; paiement annoncé par PayPal sept jours après le test terminé.",caveat:"Les invitations dépendent du profil et de la demande. Les tests ne sont pas garantis.",url:"https://www.usertesting.com/get-paid-to-test",source:"Centre d'aide officiel UserTesting",status:"Conditions de paiement documentées"},
+{title:"TestingTime",cat:"Tests numériques",desc:"Participer à des études et tests de produits ou services. L'inscription sert à recevoir des invitations correspondant à son profil.",caveat:"La plateforme précise qu'elle invite les profils correspondant à chaque étude : fréquence variable, aucune mission garantie.",url:"https://www.testingtime.com/fr/devenir-testeur-remunere/",source:"Page officielle TestingTime",status:"Processus d'invitation documenté"},
+{title:"Toluna Influencers",cat:"Sondages et panels",desc:"Répondre à des sondages et participer à des activités communautaires contre des points échangeables contre des récompenses.",caveat:"Récompenses et disponibilité variables selon le pays. Les points expirent après 16 mois selon la FAQ.",url:"https://www.toluna.com/fr-FR/faqs",source:"FAQ officielle Toluna",status:"Inscription annoncée gratuite"},
+{title:"Ipsos iSay",cat:"Sondages et panels",desc:"Répondre à des enquêtes et convertir les points en cartes cadeaux ou, selon le catalogue français, en récompenses PayPal.",caveat:"Ipsos précise qu'il ne faut pas compter sur de grosses sommes avec les sondages. Les invitations dépendent du profil.",url:"https://www.ipsosisay.com/fr-fr",source:"Site et FAQ officiels Ipsos iSay",status:"Récompenses françaises consultées"},
+{title:"YouGov",cat:"Sondages et panels",desc:"Participer à des enquêtes d'opinion et recevoir des points convertibles en récompenses à partir d'un seuil.",caveat:"Le nombre de points varie selon la durée et la complexité des enquêtes ; disponibilité variable.",url:"https://yougov.com/fr-fr/a-propos/panel",source:"Présentation officielle du panel YouGov",status:"Fonctionnement du panel documenté"},
+{title:"Vinted",cat:"Revente d'occasion",desc:"Mettre en vente des vêtements et autres articles autorisés de seconde main. Vinted indique que la vente est gratuite, avec des options payantes facultatives.",caveat:"Il faut posséder le bien et respecter les règles du catalogue. Ce n'est pas un revenu régulier garanti.",url:"https://www.vinted.fr/our-platform",source:"Page officielle Vinted",status:"Conditions de vente consultées"},
+{title:"Leboncoin",cat:"Revente d'occasion",desc:"Vendre des objets personnels par petites annonces. Le dépôt est gratuit dans les catégories ordinaires ; le paiement sécurisé est proposé pour les annonces éligibles.",caveat:"Des exceptions et frais existent selon les catégories et volumes. Rester dans la messagerie et le paiement officiels.",url:"https://www.leboncoin.fr/deposer-annonce-gratuite",source:"Pages officielles Leboncoin",status:"Annonce gratuite et paiement documentés"},
+{title:"Malt",cat:"Services indépendants",desc:"Proposer des prestations professionnelles à des clients : rédaction, graphisme, informatique, traduction ou autres compétences.",caveat:"Ce n'est pas adapté à tous les profils : il faut une compétence vendable et respecter les obligations liées à une activité indépendante. Des frais de service freelance s'appliquent.",url:"https://www.malt.fr/c/freelancers",source:"Site et aide officiels Malt",status:"Frais annoncés : consulter le détail avant mission"}
+];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){let q=$("search").value.toLowerCase(),c=$("category").value;$("opportunities").innerHTML=data.filter(x=>(!c||x.cat===c)&&(x.title+" "+x.desc+" "+x.cat).toLowerCase().includes(q)).map(x=>`<article class="card"><span class="badge">${esc(x.status)}</span><h3>${esc(x.title)}</h3><p class="muted">${esc(x.cat)}</p><p>${esc(x.desc)}</p><p class="muted"><strong>À savoir :</strong> ${esc(x.caveat)}</p><p class="muted">Source : ${esc(x.source)}</p><a href="${x.url}" target="_blank" rel="noopener noreferrer">Consulter le site officiel ↗</a></article>`).join("")||"<p>Aucun résultat.</p>"}
+function goal(){return $("goal").value==="custom"?Math.max(0,Number($("customGoal").value||0)):Number($("goal").value)}
+function load(){try{return JSON.parse(localStorage.getItem("poche_gains_v2")||"[]")}catch(e){return []}}
+function save(a){localStorage.setItem("poche_gains_v2",JSON.stringify(a));renderGains()}
+function renderGains(){let a=load(),sum=a.reduce((s,x)=>s+x.amount,0),g=goal();$("earned").textContent=sum.toFixed(2)+" €";$("goalDisplay").textContent=g+" €";$("remaining").textContent=Math.max(0,g-sum).toFixed(2)+" €";$("gainList").innerHTML=a.length?a.map((x,i)=>`<div class="row"><span>${esc(x.label||"Gain")} — ${x.amount.toFixed(2)} € <small>(${x.date})</small></span><button class="secondary" data-del="${i}">Supprimer</button></div>`).join(""):"Aucun gain enregistré."}
+$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("goal").addEventListener("change",()=>{$("customGoal").classList.toggle("hidden",$("goal").value!=="custom");renderGains()});$("customGoal").addEventListener("input",renderGains);
+$("addGain").addEventListener("click",()=>{let n=Number($("gainAmount").value);if(!(n>0)){alert("Indiquez un montant supérieur à zéro.");return}let a=load();a.unshift({label:$("gainLabel").value.trim(),amount:n,date:new Date().toLocaleDateString("fr-FR")});save(a);$("gainAmount").value="";$("gainLabel").value=""});
+$("gainList").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){let a=load();a.splice(Number(e.target.dataset.del),1);save(a)}});
+$("share").addEventListener("click",async()=>{let d={title:"POCHE — Chaque euro compte",text:"Des pistes gratuites pour trouver des revenus complémentaires.",url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+" "+d.url);alert("Texte copié.")}}catch(e){}});
+render();renderGains();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>

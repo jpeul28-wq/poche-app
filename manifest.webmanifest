@@ -1,0 +1,10 @@
+{
+  "name": "POCHE — Chaque euro compte",
+  "short_name": "POCHE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#102a43",
+  "lang": "fr",
+  "description": "Des pistes gratuites pour trouver des revenus complémentaires."
+}
