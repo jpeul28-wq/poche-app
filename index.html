@@ -9,12 +9,12 @@
 <!-- Aperçu réseaux sociaux (Open Graph & Twitter) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://glittery-daifuku-afe0dc.netlify.app/">
-<meta property="og:title" content="POCHE — Pistes de compléments de revenus & suivi simple">
-<meta property="og:description" content="100 % gratuit, sans inscription ni connexion bancaire. Explore des pistes documentées et suis ton objectif mensuel sur ton appareil.">
+<meta property="og:title" content="POCHE — Arrondis tes fins de mois. Gratuit, clair, sans piège.">
+<meta property="og:description" content="Pistes documentées, zéro inscription ni connexion bancaire, et suivi de ton objectif mensuel directement sur ton appareil.">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="POCHE — Pistes de compléments de revenus & suivi simple">
-<meta name="twitter:description" content="100 % gratuit, sans inscription ni connexion bancaire. Des pistes vérifiées et un suivi clair sur ton appareil.">
+<meta name="twitter:title" content="POCHE — Arrondis tes fins de mois. Gratuit, clair, sans piège.">
+<meta name="twitter:description" content="Pistes documentées, zéro inscription ni connexion bancaire, et suivi de ton objectif mensuel sur ton appareil.">
 
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -35,7 +35,7 @@ header{background:linear-gradient(135deg,#231942,#4a2c6b);color:white;padding:24
 main{max-width:1050px;margin:auto;padding:20px}
 .hero,.panel,.card,.share-box{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}
 .hero{margin-top:-12px;box-shadow:0 8px 28px #23194212}
-h1{font-size:clamp(24px,4vw,35px);line-height:1.15;color:var(--navy);margin:10px 0 8px}
+h1{font-size:clamp(25px,4.2vw,36px);line-height:1.14;color:var(--navy);margin:10px 0 8px}
 h2{font-size:21px;color:var(--navy);margin:28px 0 12px}
 h3{font-size:17px;color:var(--navy);margin:6px 0}
 p{margin:8px 0}
@@ -61,6 +61,7 @@ a{color:var(--blue)}
 .stat{font-size:25px;font-weight:800;color:var(--green)}
 .progress-wrap{background:#eee9f2;border-radius:99px;height:10px;overflow:hidden;margin:12px 0 4px}
 .progress-bar{background:var(--green);height:100%;width:0%;transition:width .25s ease}
+.milestone{font-size:13px;font-weight:700;color:var(--green);margin-top:4px;min-height:19px}
 .gain-item{padding:8px 0;border-bottom:1px solid var(--line)}
 .gain-item:last-child{border-bottom:0}
 .feedback{font-size:13px;color:var(--green);font-weight:600;min-height:19px}
@@ -80,8 +81,8 @@ footer{max-width:1050px;margin:20px auto;padding:20px;color:var(--muted);font-si
 <main>
   <section class="hero">
     <span class="pill">100 % gratuit · Sans abonnement · Sans connexion bancaire</span>
-    <h1>Des pistes concrètes pour arrondir son budget, simplement.</h1>
-    <p>Compare des options documentées, vérifie leurs conditions officielles et suis tes gains sur ton appareil. POCHE ne promet aucun revenu : les résultats dépendent du profil, du temps disponible, de la demande et des règles de chaque plateforme.</p>
+    <h1>Arrondis tes fins de mois. Gratuit, clair, sans piège.</h1>
+    <p>Des pistes concrètes et documentées, sans fausses promesses : compare les options officielles et suis ton objectif mensuel sur ton appareil. Les résultats varient selon le profil, le temps consacré, la demande et les règles de chaque plateforme.</p>
 
     <div class="steps" aria-label="Fonctionnement en 3 étapes">
       <div class="step"><strong>1. Choisis ton objectif</strong><br><span class="muted">Fixe un repère mensuel.</span></div>
@@ -133,7 +134,10 @@ footer{max-width:1050px;margin:20px auto;padding:20px;color:var(--muted);font-si
     <div class="progress-wrap" aria-hidden="true">
       <div class="progress-bar" id="progressBar"></div>
     </div>
-    <div class="muted" id="progressLabel">0 % de l'objectif atteint</div>
+    <div class="row">
+      <div class="muted" id="progressLabel">0 % de l'objectif atteint</div>
+      <div class="milestone" id="milestoneMsg"></div>
+    </div>
 
     <hr>
 
@@ -168,8 +172,8 @@ footer{max-width:1050px;margin:20px auto;padding:20px;color:var(--muted);font-si
   <section class="share-box">
     <div class="row">
       <div>
-        <h3 style="margin:0">Utile à un proche ou à un groupe ?</h3>
-        <p class="muted" style="margin:2px 0 0">Partage la page en un clic (gratuit, sans inscription).</p>
+        <h3 style="margin:0">Un proche galère sur sa fin de mois ?</h3>
+        <p class="muted" style="margin:2px 0 0">Partage POCHE en un clic : gratuit, sans inscription et sans piège.</p>
       </div>
       <div class="row" style="gap:8px">
         <button id="copyLink" type="button">Copier le lien</button>
@@ -230,114 +234,4 @@ function goal(){
 }
 
 function load(){
-  try{return JSON.parse(localStorage.getItem("poche_gains_v2")||"[]")}
-  catch(e){return []}
-}
-
-function save(a){
-  try{localStorage.setItem("poche_gains_v2",JSON.stringify(a))}catch(e){}
-  renderGains();
-}
-
-function renderGains(){
-  const a=load();
-  const sum=a.reduce((s,x)=>s+Number(x.amount||0),0);
-  const g=goal();
-  const rem=Math.max(0,g-sum);
-  const pct=g>0?Math.min(100,Math.round((sum/g)*100)):0;
-
-  $("earned").textContent=sum.toFixed(2)+" €";
-  $("goalDisplay").textContent=g+" €";
-  $("remaining").textContent=rem.toFixed(2)+" €";
-  $("progressBar").style.width=pct+"%";
-  $("progressLabel").textContent=g>0
-    ? `${pct} % de l'objectif mensuel atteint`
-    : "Définis un objectif pour calculer ta progression";
-
-  $("gainList").innerHTML=a.length
-    ? a.map((x,i)=>`
-      <div class="row gain-item">
-        <span><strong>${esc(x.label||"Gain")}</strong> — ${Number(x.amount).toFixed(2)} € <small class="muted">(${esc(x.date)})</small></span>
-        <button class="secondary" type="button" data-del="${i}" aria-label="Supprimer ce gain">Supprimer</button>
-      </div>`).join("")
-    : "Aucun gain enregistré.";
-}
-
-function showShareFeedback(msg){
-  $("shareFeedback").textContent=msg;
-  clearTimeout(showShareFeedback._t);
-  showShareFeedback._t=setTimeout(()=>{$("shareFeedback").textContent=""},3200);
-}
-
-$("search").addEventListener("input",render);
-$("category").addEventListener("change",render);
-$("goal").addEventListener("change",()=>{
-  $("customGoal").classList.toggle("hidden",$("goal").value!=="custom");
-  renderGains();
-});
-$("customGoal").addEventListener("input",renderGains);
-
-$("addGain").addEventListener("click",()=>{
-  const n=Number($("gainAmount").value);
-  if(!(n>0)){
-    $("gainError").textContent="Indique un montant supérieur à 0 €.";
-    return;
-  }
-  $("gainError").textContent="";
-  const a=load();
-  a.unshift({
-    label:$("gainLabel").value.trim(),
-    amount:n,
-    date:new Date().toLocaleDateString("fr-FR")
-  });
-  save(a);
-  $("gainAmount").value="";
-  $("gainLabel").value="";
-});
-
-$("gainAmount").addEventListener("keydown",e=>{
-  if(e.key==="Enter")$("addGain").click();
-});
-
-$("gainList").addEventListener("click",e=>{
-  const btn=e.target.closest("[data-del]");
-  if(!btn)return;
-  const a=load();
-  a.splice(Number(btn.dataset.del),1);
-  save(a);
-});
-
-const shareUrl=location.href;
-const shareText="Découvre POCHE : des pistes gratuites et documentées pour arrondir son budget, avec un suivi simple sur son appareil.";
-$("whatsappShare").href="https://api.whatsapp.com/send?text="+encodeURIComponent(shareText+" "+shareUrl);
-
-$("copyLink").addEventListener("click",async()=>{
-  try{
-    await navigator.clipboard.writeText(shareUrl);
-    showShareFeedback("Lien copié dans le presse-papiers.");
-  }catch(e){
-    showShareFeedback("Copie le lien directement depuis la barre d'adresse.");
-  }
-});
-
-$("share").addEventListener("click",async()=>{
-  const d={title:"POCHE — Chaque euro compte",text:shareText,url:shareUrl};
-  try{
-    if(navigator.share){
-      await navigator.share(d);
-    }else{
-      await navigator.clipboard.writeText(shareText+" "+shareUrl);
-      showShareFeedback("Texte et lien copiés.");
-    }
-  }catch(e){}
-});
-
-render();
-renderGains();
-
-if("serviceWorker"in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
-}
-</script>
-</body>
-</html>
+  try{return JSON.parse(localStorage.getItem("poche_gains_v2")
