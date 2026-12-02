@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43">
+<meta name="theme-color" content="#231942">
 <title>POCHE — Chaque euro compte</title>
 
 <!-- Aperçu réseaux sociaux (Open Graph & Twitter) -->
@@ -11,49 +11,55 @@
 <meta property="og:url" content="https://glittery-daifuku-afe0dc.netlify.app/">
 <meta property="og:title" content="POCHE — Pistes de compléments de revenus & suivi simple">
 <meta property="og:description" content="100 % gratuit, sans inscription ni connexion bancaire. Explore des pistes documentées et suis ton objectif mensuel sur ton appareil.">
-<meta property="og:image" content="https://glittery-daifuku-afe0dc.netlify.app/og-poche.png">
 
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="POCHE — Pistes de compléments de revenus & suivi simple">
 <meta name="twitter:description" content="100 % gratuit, sans inscription ni connexion bancaire. Des pistes vérifiées et un suivi clair sur ton appareil.">
-<meta name="twitter:image" content="https://glittery-daifuku-afe0dc.netlify.app/og-poche.png">
 
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--navy:#102a43;--blue:#1d4e89;--green:#16794b;--bg:#f4f7fa;--ink:#172b3a;--muted:#5b6e80;--line:#e1e8ef}
+:root{
+  --navy:#231942;
+  --blue:#d94e3b;
+  --green:#1b7f5c;
+  --bg:#f9f7f4;
+  --ink:#1f1a2e;
+  --muted:#645d75;
+  --line:#e8e2dc;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(135deg,#102a43,#1d4e89);color:white;padding:24px max(20px,calc((100% - 1050px)/2)) 30px}
+header{background:linear-gradient(135deg,#231942,#4a2c6b);color:white;padding:24px max(20px,calc((100% - 1050px)/2)) 30px}
 .brand{font-size:30px;font-weight:850;letter-spacing:1px}
-.tag{color:#d7e8f7;font-size:15px}
+.tag{color:#eadcf8;font-size:15px}
 main{max-width:1050px;margin:auto;padding:20px}
 .hero,.panel,.card,.share-box{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}
-.hero{margin-top:-12px;box-shadow:0 8px 28px #102a4312}
+.hero{margin-top:-12px;box-shadow:0 8px 28px #23194212}
 h1{font-size:clamp(24px,4vw,35px);line-height:1.15;color:var(--navy);margin:10px 0 8px}
 h2{font-size:21px;color:var(--navy);margin:28px 0 12px}
 h3{font-size:17px;color:var(--navy);margin:6px 0}
 p{margin:8px 0}
 .muted{color:var(--muted);font-size:13px}
-.pill{display:inline-block;background:#c8f7dc;color:#125d3b;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:750}
+.pill{display:inline-block;background:#fde8e4;color:#a63323;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:750}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
-.step{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px}
+.step{background:#faf8f6;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px}
 .step strong{color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
 .card{padding:16px;display:flex;flex-direction:column}
 .card .cta-link{display:inline-block;margin-top:auto;padding-top:10px;font-weight:700}
 .controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-input,select{border:1px solid #ccd7e1;border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit}
+input,select{border:1px solid #d5cdd8;border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit}
 .controls input{flex:1;min-width:170px}
 button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-button:hover,.btn:hover{opacity:.94}
-button.secondary{background:#e9f0f7;color:var(--navy);padding:7px 11px;font-size:13px}
-.btn-whatsapp{background:#16794b;color:white}
-.notice{background:#fff8e7;border:1px solid #f1dfae;border-radius:13px;padding:13px;font-size:14px}
-.badge{font-size:11px;background:#e6f4eb;color:#17613b;padding:4px 8px;border-radius:8px;font-weight:750;align-self:flex-start}
+button:hover,.btn:hover{opacity:.93}
+button.secondary{background:#f1ecf5;color:var(--navy);padding:7px 11px;font-size:13px}
+.btn-whatsapp{background:#1b7f5c;color:white}
+.notice{background:#fff6eb;border:1px solid #f3d8b6;border-radius:13px;padding:13px;font-size:14px}
+.badge{font-size:11px;background:#e4f5ee;color:#156649;padding:4px 8px;border-radius:8px;font-weight:750;align-self:flex-start}
 a{color:var(--blue)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .stat{font-size:25px;font-weight:800;color:var(--green)}
-.progress-wrap{background:#e9f0f7;border-radius:99px;height:10px;overflow:hidden;margin:12px 0 4px}
+.progress-wrap{background:#eee9f2;border-radius:99px;height:10px;overflow:hidden;margin:12px 0 4px}
 .progress-bar{background:var(--green);height:100%;width:0%;transition:width .25s ease}
 .gain-item{padding:8px 0;border-bottom:1px solid var(--line)}
 .gain-item:last-child{border-bottom:0}
