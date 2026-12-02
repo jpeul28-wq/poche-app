@@ -1,56 +1,186 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43"><title>POCHE — Chaque euro compte</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>POCHE — Chaque euro compte</title>
+
+<!-- Aperçu réseaux sociaux (Open Graph & Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://glittery-daifuku-afe0dc.netlify.app/">
+<meta property="og:title" content="POCHE — Pistes de compléments de revenus & suivi simple">
+<meta property="og:description" content="100 % gratuit, sans inscription ni connexion bancaire. Explore des pistes documentées et suis ton objectif mensuel sur ton appareil.">
+<meta property="og:image" content="https://glittery-daifuku-afe0dc.netlify.app/og-poche.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="POCHE — Pistes de compléments de revenus & suivi simple">
+<meta name="twitter:description" content="100 % gratuit, sans inscription ni connexion bancaire. Des pistes vérifiées et un suivi clair sur ton appareil.">
+<meta name="twitter:image" content="https://glittery-daifuku-afe0dc.netlify.app/og-poche.png">
+
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--navy:#102a43;--blue:#1d4e89;--green:#16794b;--bg:#f4f7fa;--ink:#172b3a;--muted:#607487;--line:#e1e8ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(135deg,#102a43,#1d4e89);color:white;padding:25px max(20px,calc((100% - 1050px)/2)) 30px}
-.brand{font-size:30px;font-weight:850;letter-spacing:1px}.tag{color:#d7e8f7}
-main{max-width:1050px;margin:auto;padding:20px}.hero,.panel,.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}
-.hero{margin-top:-10px;box-shadow:0 8px 28px #102a4310}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;color:var(--navy);margin:8px 0}
-h2{font-size:21px;color:var(--navy);margin:27px 0 12px}h3{font-size:17px;color:var(--navy);margin:5px 0}
-p{margin:8px 0}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#c8f7dc;color:#125d3b;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:750}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.card{padding:16px}
+:root{--navy:#102a43;--blue:#1d4e89;--green:#16794b;--bg:#f4f7fa;--ink:#172b3a;--muted:#5b6e80;--line:#e1e8ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#102a43,#1d4e89);color:white;padding:24px max(20px,calc((100% - 1050px)/2)) 30px}
+.brand{font-size:30px;font-weight:850;letter-spacing:1px}
+.tag{color:#d7e8f7;font-size:15px}
+main{max-width:1050px;margin:auto;padding:20px}
+.hero,.panel,.card,.share-box{background:white;border:1px solid var(--line);border-radius:17px;padding:18px}
+.hero{margin-top:-12px;box-shadow:0 8px 28px #102a4312}
+h1{font-size:clamp(24px,4vw,35px);line-height:1.15;color:var(--navy);margin:10px 0 8px}
+h2{font-size:21px;color:var(--navy);margin:28px 0 12px}
+h3{font-size:17px;color:var(--navy);margin:6px 0}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:#c8f7dc;color:#125d3b;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:750}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.step{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px}
+.step strong{color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}
+.card{padding:16px;display:flex;flex-direction:column}
+.card .cta-link{display:inline-block;margin-top:auto;padding-top:10px;font-weight:700}
 .controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
 input,select{border:1px solid #ccd7e1;border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit}
-.controls input{flex:1;min-width:170px}button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
-button.secondary{background:#e9f0f7;color:var(--navy)}.notice{background:#fff8e7;border:1px solid #f1dfae;border-radius:13px;padding:13px;font-size:14px}
-.badge{font-size:11px;background:#e6f4eb;color:#17613b;padding:4px 8px;border-radius:8px;font-weight:750}.badge.caution{background:#fff0d6;color:#805600}
-a{color:var(--blue)}.card a{display:inline-block;margin-top:8px;font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.stat{font-size:25px;font-weight:800;color:var(--green)}hr{border:0;border-top:1px solid var(--line);margin:15px 0}.hidden{display:none}
+.controls input{flex:1;min-width:170px}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{opacity:.94}
+button.secondary{background:#e9f0f7;color:var(--navy);padding:7px 11px;font-size:13px}
+.btn-whatsapp{background:#16794b;color:white}
+.notice{background:#fff8e7;border:1px solid #f1dfae;border-radius:13px;padding:13px;font-size:14px}
+.badge{font-size:11px;background:#e6f4eb;color:#17613b;padding:4px 8px;border-radius:8px;font-weight:750;align-self:flex-start}
+a{color:var(--blue)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stat{font-size:25px;font-weight:800;color:var(--green)}
+.progress-wrap{background:#e9f0f7;border-radius:99px;height:10px;overflow:hidden;margin:12px 0 4px}
+.progress-bar{background:var(--green);height:100%;width:0%;transition:width .25s ease}
+.gain-item{padding:8px 0;border-bottom:1px solid var(--line)}
+.gain-item:last-child{border-bottom:0}
+.feedback{font-size:13px;color:var(--green);font-weight:600;min-height:19px}
+.error-msg{font-size:13px;color:#b42318;font-weight:600;min-height:19px}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.hidden{display:none}
 footer{max-width:1050px;margin:20px auto;padding:20px;color:var(--muted);font-size:13px}
 @media(min-width:700px){main{padding:25px}.hero{padding:26px}}
-</style></head>
+</style>
+</head>
 <body>
-<header><div class="brand">POCHE</div><div class="tag">Chaque euro compte.</div></header>
+<header>
+  <div class="brand">POCHE</div>
+  <div class="tag">Chaque euro compte.</div>
+</header>
+
 <main>
-<section class="hero">
-<span class="pill">100 % gratuit · Sans abonnement · Sans paiement</span>
-<h1>Des pistes concrètes pour améliorer son quotidien financier.</h1>
-<p>Découvrez des possibilités de revenus complémentaires, vérifiez leurs conditions et suivez vos gains. POCHE ne promet aucun revenu : les résultats dépendent de votre profil, du temps disponible et de la demande.</p>
-<div class="row" style="margin-top:15px"><strong>Mon objectif mensuel</strong><select id="goal"><option value="50">50 €</option><option value="100" selected>100 €</option><option value="150">150 €</option><option value="200">200 €</option><option value="custom">Autre montant</option></select><input id="customGoal" type="number" min="1" placeholder="Montant €" class="hidden"></div>
-</section>
-<h2>Opportunités référencées</h2>
-<div class="controls"><input id="search" placeholder="Rechercher une opportunité…"><select id="category"><option value="">Toutes les catégories</option><option>Tests numériques</option><option>Sondages et panels</option><option>Revente d'occasion</option><option>Services indépendants</option></select></div>
-<div class="notice"><strong>Transparence :</strong> les fiches ci-dessous renvoient vers les sites officiels et résument leurs propres informations. Une inscription gratuite ne garantit ni sélection, ni mission, ni revenu. Les conditions et catalogues peuvent changer ; vérifiez-les avant de vous inscrire. Dernière vérification documentaire : 2 décembre 2026.</div>
-<div id="opportunities" class="grid" style="margin-top:14px"></div>
-<h2>Mon suivi personnel</h2>
-<section class="panel">
-<div class="row"><div><div class="muted">Objectif</div><div class="stat" id="goalDisplay">100 €</div></div><div><div class="muted">Gains saisis</div><div class="stat" id="earned">0 €</div></div><div><div class="muted">Reste</div><div class="stat" id="remaining">100 €</div></div></div>
-<hr><div class="controls"><input id="gainLabel" placeholder="Origine du gain"><input id="gainAmount" type="number" min="0.01" step="0.01" placeholder="Montant €"><button id="addGain">Ajouter</button></div><div id="gainList" class="muted">Aucun gain enregistré.</div>
-<p class="muted">Le suivi est conservé dans le navigateur de cet appareil. Aucune connexion bancaire n'est utilisée.</p>
-</section>
-<h2>Les bons réflexes</h2><div class="grid">
-<div class="card"><h3>Ne payez pas pour obtenir une mission</h3><p class="muted">Méfiez-vous des frais d'inscription, dépôts ou formations imposées pour accéder à un travail.</p></div>
-<div class="card"><h3>Protégez vos documents</h3><p class="muted">Ne transmettez une pièce d'identité ou un RIB qu'au prestataire légitime, dans son espace officiel sécurisé, lorsque cela est nécessaire.</p></div>
-<div class="card"><h3>Calculez le revenu réel</h3><p class="muted">Tenez compte du temps, des frais, des déplacements et des éventuelles obligations fiscales ou sociales.</p></div>
-</div>
-<div class="row" style="margin-top:22px"><button id="share">Partager POCHE</button><span class="muted">Partagez une piste utile à vos proches.</span></div>
+  <section class="hero">
+    <span class="pill">100 % gratuit · Sans abonnement · Sans connexion bancaire</span>
+    <h1>Des pistes concrètes pour arrondir son budget, simplement.</h1>
+    <p>Compare des options documentées, vérifie leurs conditions officielles et suis tes gains sur ton appareil. POCHE ne promet aucun revenu : les résultats dépendent du profil, du temps disponible, de la demande et des règles de chaque plateforme.</p>
+
+    <div class="steps" aria-label="Fonctionnement en 3 étapes">
+      <div class="step"><strong>1. Choisis ton objectif</strong><br><span class="muted">Fixe un repère mensuel.</span></div>
+      <div class="step"><strong>2. Filtre les pistes</strong><br><span class="muted">Compare sans payer d'accès.</span></div>
+      <div class="step"><strong>3. Note tes gains</strong><br><span class="muted">Enregistrés localement sur cet appareil.</span></div>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <strong>Mon objectif mensuel</strong>
+      <div class="row" style="gap:8px">
+        <select id="goal" aria-label="Choisir un objectif mensuel">
+          <option value="50">50 €</option>
+          <option value="100" selected>100 €</option>
+          <option value="150">150 €</option>
+          <option value="200">200 €</option>
+          <option value="custom">Autre montant</option>
+        </select>
+        <input id="customGoal" type="number" min="1" step="1" placeholder="Montant €" class="hidden" style="width:125px" aria-label="Montant personnalisé en euros">
+      </div>
+    </div>
+  </section>
+
+  <h2>Opportunités référencées</h2>
+  <div class="controls">
+    <input id="search" placeholder="Rechercher une opportunité (ex. : sondages, tests, revente)…" aria-label="Rechercher une opportunité">
+    <select id="category" aria-label="Filtrer par catégorie">
+      <option value="">Toutes les catégories</option>
+      <option>Tests numériques</option>
+      <option>Sondages et panels</option>
+      <option>Revente d'occasion</option>
+      <option>Services indépendants</option>
+    </select>
+  </div>
+
+  <div class="notice">
+    <strong>Transparence :</strong> les fiches ci-dessous renvoient vers les sites officiels et résument leurs propres informations. Une inscription gratuite ne garantit ni sélection, ni mission, ni revenu. Les conditions et catalogues peuvent changer ; vérifiez-les avant de vous inscrire. Dernière vérification documentaire : 2 décembre 2026.
+  </div>
+
+  <div id="opportunities" class="grid" style="margin-top:14px"></div>
+
+  <h2>Mon suivi personnel</h2>
+  <section class="panel">
+    <div class="row">
+      <div><div class="muted">Objectif</div><div class="stat" id="goalDisplay">100 €</div></div>
+      <div><div class="muted">Gains saisis</div><div class="stat" id="earned">0.00 €</div></div>
+      <div><div class="muted">Reste</div><div class="stat" id="remaining">100.00 €</div></div>
+    </div>
+
+    <div class="progress-wrap" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="muted" id="progressLabel">0 % de l'objectif atteint</div>
+
+    <hr>
+
+    <div class="controls">
+      <input id="gainLabel" placeholder="Origine du gain (ex. : test site, vente)" aria-label="Origine du gain">
+      <input id="gainAmount" type="number" min="0.01" step="0.01" placeholder="Montant €" style="max-width:150px" aria-label="Montant du gain en euros">
+      <button id="addGain" type="button">Ajouter</button>
+    </div>
+    <div id="gainError" class="error-msg" role="alert"></div>
+
+    <div id="gainList" class="muted">Aucun gain enregistré.</div>
+    <p class="muted" style="margin-top:12px">Le suivi est conservé uniquement dans le navigateur de cet appareil. Aucune connexion bancaire n'est utilisée.</p>
+  </section>
+
+  <h2>Les bons réflexes</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Ne payez pas pour obtenir une mission</h3>
+      <p class="muted">Méfiez-vous des frais d'inscription, dépôts ou formations imposées pour accéder à un travail.</p>
+    </div>
+    <div class="card">
+      <h3>Protégez vos documents</h3>
+      <p class="muted">Ne transmettez une pièce d'identité ou un RIB qu'au prestataire légitime, dans son espace officiel sécurisé, lorsque cela est nécessaire.</p>
+    </div>
+    <div class="card">
+      <h3>Calculez le revenu réel</h3>
+      <p class="muted">Tenez compte du temps, des frais, des déplacements et des éventuelles obligations fiscales ou sociales.</p>
+    </div>
+  </div>
+
+  <h2>Partager POCHE</h2>
+  <section class="share-box">
+    <div class="row">
+      <div>
+        <h3 style="margin:0">Utile à un proche ou à un groupe ?</h3>
+        <p class="muted" style="margin:2px 0 0">Partage la page en un clic (gratuit, sans inscription).</p>
+      </div>
+      <div class="row" style="gap:8px">
+        <button id="copyLink" type="button">Copier le lien</button>
+        <a id="whatsappShare" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button id="share" type="button" class="secondary">Partager…</button>
+      </div>
+    </div>
+    <div id="shareFeedback" class="feedback" style="margin-top:6px"></div>
+  </section>
 </main>
-<footer><p><strong>POCHE</strong> est un projet indépendant d'information. Les plateformes citées ne sont pas nécessairement partenaires de POCHE. Leur présence ne constitue pas une garantie ou une recommandation rémunérée.</p><p>Un projet soutenu par <a href="https://jpeulservice.fr/" target="_blank" rel="noopener noreferrer">JPEUL Services</a>.</p><p>Prototype de travail : les fiches et leurs conditions doivent faire l'objet d'une veille régulière avant diffusion publique.</p></footer>
+
+<footer>
+  <p><strong>POCHE</strong> est un projet indépendant d'information. Les plateformes citées ne sont pas nécessairement partenaires de POCHE. Leur présence ne constitue pas une garantie ou une recommandation rémunérée.</p>
+  <p>Un projet soutenu par <a href="https://jpeulservice.fr/" target="_blank" rel="noopener noreferrer">JPEUL Services</a>.</p>
+  <p>Page d'information à jour au 2 décembre 2026. Les conditions, disponibilités et modalités de paiement sont définies par chaque plateforme officielle.</p>
+</footer>
+
 <script>
 const data=[
 {title:"UserTesting",cat:"Tests numériques",desc:"Tester des sites, applications ou expériences numériques. Le montant proposé est affiché avant chaque test ; paiement annoncé par PayPal sept jours après le test terminé.",caveat:"Les invitations dépendent du profil et de la demande. Les tests ne sont pas garantis.",url:"https://www.usertesting.com/get-paid-to-test",source:"Centre d'aide officiel UserTesting",status:"Conditions de paiement documentées"},
@@ -62,16 +192,146 @@ const data=[
 {title:"Leboncoin",cat:"Revente d'occasion",desc:"Vendre des objets personnels par petites annonces. Le dépôt est gratuit dans les catégories ordinaires ; le paiement sécurisé est proposé pour les annonces éligibles.",caveat:"Des exceptions et frais existent selon les catégories et volumes. Rester dans la messagerie et le paiement officiels.",url:"https://www.leboncoin.fr/deposer-annonce-gratuite",source:"Pages officielles Leboncoin",status:"Annonce gratuite et paiement documentés"},
 {title:"Malt",cat:"Services indépendants",desc:"Proposer des prestations professionnelles à des clients : rédaction, graphisme, informatique, traduction ou autres compétences.",caveat:"Ce n'est pas adapté à tous les profils : il faut une compétence vendable et respecter les obligations liées à une activité indépendante. Des frais de service freelance s'appliquent.",url:"https://www.malt.fr/c/freelancers",source:"Site et aide officiels Malt",status:"Frais annoncés : consulter le détail avant mission"}
 ];
+
 const $=id=>document.getElementById(id);
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){let q=$("search").value.toLowerCase(),c=$("category").value;$("opportunities").innerHTML=data.filter(x=>(!c||x.cat===c)&&(x.title+" "+x.desc+" "+x.cat).toLowerCase().includes(q)).map(x=>`<article class="card"><span class="badge">${esc(x.status)}</span><h3>${esc(x.title)}</h3><p class="muted">${esc(x.cat)}</p><p>${esc(x.desc)}</p><p class="muted"><strong>À savoir :</strong> ${esc(x.caveat)}</p><p class="muted">Source : ${esc(x.source)}</p><a href="${x.url}" target="_blank" rel="noopener noreferrer">Consulter le site officiel ↗</a></article>`).join("")||"<p>Aucun résultat.</p>"}
-function goal(){return $("goal").value==="custom"?Math.max(0,Number($("customGoal").value||0)):Number($("goal").value)}
-function load(){try{return JSON.parse(localStorage.getItem("poche_gains_v2")||"[]")}catch(e){return []}}
-function save(a){localStorage.setItem("poche_gains_v2",JSON.stringify(a));renderGains()}
-function renderGains(){let a=load(),sum=a.reduce((s,x)=>s+x.amount,0),g=goal();$("earned").textContent=sum.toFixed(2)+" €";$("goalDisplay").textContent=g+" €";$("remaining").textContent=Math.max(0,g-sum).toFixed(2)+" €";$("gainList").innerHTML=a.length?a.map((x,i)=>`<div class="row"><span>${esc(x.label||"Gain")} — ${x.amount.toFixed(2)} € <small>(${x.date})</small></span><button class="secondary" data-del="${i}">Supprimer</button></div>`).join(""):"Aucun gain enregistré."}
-$("search").addEventListener("input",render);$("category").addEventListener("change",render);$("goal").addEventListener("change",()=>{$("customGoal").classList.toggle("hidden",$("goal").value!=="custom");renderGains()});$("customGoal").addEventListener("input",renderGains);
-$("addGain").addEventListener("click",()=>{let n=Number($("gainAmount").value);if(!(n>0)){alert("Indiquez un montant supérieur à zéro.");return}let a=load();a.unshift({label:$("gainLabel").value.trim(),amount:n,date:new Date().toLocaleDateString("fr-FR")});save(a);$("gainAmount").value="";$("gainLabel").value=""});
-$("gainList").addEventListener("click",e=>{if(e.target.dataset.del!==undefined){let a=load();a.splice(Number(e.target.dataset.del),1);save(a)}});
-$("share").addEventListener("click",async()=>{let d={title:"POCHE — Chaque euro compte",text:"Des pistes gratuites pour trouver des revenus complémentaires.",url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+" "+d.url);alert("Texte copié.")}}catch(e){}});
-render();renderGains();if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-</script></body></html>
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render(){
+  const q=$("search").value.trim().toLowerCase();
+  const c=$("category").value;
+  const filtered=data.filter(x=>(!c||x.cat===c)&&(x.title+" "+x.desc+" "+x.cat).toLowerCase().includes(q));
+  $("opportunities").innerHTML=filtered.length
+    ? filtered.map(x=>`
+      <article class="card">
+        <span class="badge">${esc(x.status)}</span>
+        <h3>${esc(x.title)}</h3>
+        <p class="muted">${esc(x.cat)}</p>
+        <p>${esc(x.desc)}</p>
+        <p class="muted"><strong>À savoir :</strong> ${esc(x.caveat)}</p>
+        <p class="muted">Source : ${esc(x.source)}</p>
+        <a class="cta-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Consulter le site officiel ↗</a>
+      </article>`).join("")
+    : "<p class='muted'>Aucune opportunité ne correspond à ce filtre.</p>";
+}
+
+function goal(){
+  return $("goal").value==="custom"
+    ? Math.max(0,Number($("customGoal").value||0))
+    : Number($("goal").value);
+}
+
+function load(){
+  try{return JSON.parse(localStorage.getItem("poche_gains_v2")||"[]")}
+  catch(e){return []}
+}
+
+function save(a){
+  try{localStorage.setItem("poche_gains_v2",JSON.stringify(a))}catch(e){}
+  renderGains();
+}
+
+function renderGains(){
+  const a=load();
+  const sum=a.reduce((s,x)=>s+Number(x.amount||0),0);
+  const g=goal();
+  const rem=Math.max(0,g-sum);
+  const pct=g>0?Math.min(100,Math.round((sum/g)*100)):0;
+
+  $("earned").textContent=sum.toFixed(2)+" €";
+  $("goalDisplay").textContent=g+" €";
+  $("remaining").textContent=rem.toFixed(2)+" €";
+  $("progressBar").style.width=pct+"%";
+  $("progressLabel").textContent=g>0
+    ? `${pct} % de l'objectif mensuel atteint`
+    : "Définis un objectif pour calculer ta progression";
+
+  $("gainList").innerHTML=a.length
+    ? a.map((x,i)=>`
+      <div class="row gain-item">
+        <span><strong>${esc(x.label||"Gain")}</strong> — ${Number(x.amount).toFixed(2)} € <small class="muted">(${esc(x.date)})</small></span>
+        <button class="secondary" type="button" data-del="${i}" aria-label="Supprimer ce gain">Supprimer</button>
+      </div>`).join("")
+    : "Aucun gain enregistré.";
+}
+
+function showShareFeedback(msg){
+  $("shareFeedback").textContent=msg;
+  clearTimeout(showShareFeedback._t);
+  showShareFeedback._t=setTimeout(()=>{$("shareFeedback").textContent=""},3200);
+}
+
+$("search").addEventListener("input",render);
+$("category").addEventListener("change",render);
+$("goal").addEventListener("change",()=>{
+  $("customGoal").classList.toggle("hidden",$("goal").value!=="custom");
+  renderGains();
+});
+$("customGoal").addEventListener("input",renderGains);
+
+$("addGain").addEventListener("click",()=>{
+  const n=Number($("gainAmount").value);
+  if(!(n>0)){
+    $("gainError").textContent="Indique un montant supérieur à 0 €.";
+    return;
+  }
+  $("gainError").textContent="";
+  const a=load();
+  a.unshift({
+    label:$("gainLabel").value.trim(),
+    amount:n,
+    date:new Date().toLocaleDateString("fr-FR")
+  });
+  save(a);
+  $("gainAmount").value="";
+  $("gainLabel").value="";
+});
+
+$("gainAmount").addEventListener("keydown",e=>{
+  if(e.key==="Enter")$("addGain").click();
+});
+
+$("gainList").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-del]");
+  if(!btn)return;
+  const a=load();
+  a.splice(Number(btn.dataset.del),1);
+  save(a);
+});
+
+const shareUrl=location.href;
+const shareText="Découvre POCHE : des pistes gratuites et documentées pour arrondir son budget, avec un suivi simple sur son appareil.";
+$("whatsappShare").href="https://api.whatsapp.com/send?text="+encodeURIComponent(shareText+" "+shareUrl);
+
+$("copyLink").addEventListener("click",async()=>{
+  try{
+    await navigator.clipboard.writeText(shareUrl);
+    showShareFeedback("Lien copié dans le presse-papiers.");
+  }catch(e){
+    showShareFeedback("Copie le lien directement depuis la barre d'adresse.");
+  }
+});
+
+$("share").addEventListener("click",async()=>{
+  const d={title:"POCHE — Chaque euro compte",text:shareText,url:shareUrl};
+  try{
+    if(navigator.share){
+      await navigator.share(d);
+    }else{
+      await navigator.clipboard.writeText(shareText+" "+shareUrl);
+      showShareFeedback("Texte et lien copiés.");
+    }
+  }catch(e){}
+});
+
+render();
+renderGains();
+
+if("serviceWorker"in navigator&&location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
